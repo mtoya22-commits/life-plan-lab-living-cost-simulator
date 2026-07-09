@@ -179,7 +179,8 @@
   top: 26px;
   left: 0;
   z-index: 30;
-  width: min(78vw, 320px);
+  /* モバイル375px契約: 幅は必ず「画面幅 - 余白」以下に抑える。 */
+  width: min(320px, calc(100vw - 32px));
   max-height: 50vh;
   overflow-y: auto;
   background: var(--surface);

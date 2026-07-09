@@ -86,9 +86,18 @@ function postScrollTop(): void {
   window.parent.postMessage(buildScrollTopMessage(), '*');
 }
 
-/** 画面遷移時に親へ通知（先頭スクロール＋高さ再送）。埋め込み時のみ動作。 */
+/** 画面遷移時に先頭へ戻す。
+ *  埋め込み時: 親へ先頭スクロールを依頼し、高さも再送する（スクロールは親側にある）。
+ *  単独表示時: window.scrollTo で自分の先頭へ戻す（fallback）。 */
 export function notifyScreenChange(): void {
-  if (!isEmbedded()) return;
+  if (!isEmbedded()) {
+    try {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } catch {
+      /* jsdom 等で未実装でも落とさない */
+    }
+    return;
+  }
   postScrollTop();
   requestAnimationFrame(postHeight);
 }
